@@ -1,7 +1,7 @@
 [project]
 name = "ccl_custom"
 authors = [
-    { name = "Cotton Craft Pvt Ltd", email = "noreply@example.com"}
+    { name = "Cotton Craft Pvt Ltd", email = "taimoor986@gmail.com"}
 ]
 description = "CCL Customizations for shared ERPNext custom features across companies."
 requires-python = ">=3.14"

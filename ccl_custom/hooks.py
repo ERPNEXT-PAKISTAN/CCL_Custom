@@ -2,8 +2,24 @@ app_name = "ccl_custom"
 app_title = "CCL Customizations"
 app_publisher = "Cotton Craft Pvt Ltd"
 app_description = "CCL Customizations for shared ERPNext custom features across companies."
-app_email = "noreply@example.com"
+app_email = "taimoor986@gmail.com"
 app_license = "mit"
+required_apps = ["erpnext"]
+
+# Small company-specific behavior stays in this app instead of being patched into
+# the Frappe and ERPNext source repositories.
+app_include_js = ["/assets/ccl_custom/js/ccl_core_overrides.js"]
+
+add_to_apps_screen = [
+	{
+		"name": "ccl_custom",
+		"app_title": "CCL",
+		"app_logo_url": "/assets/ccl_custom/images/ccl_logo.svg",
+		"logo": "/assets/ccl_custom/images/ccl_logo.svg",
+		"title": "CCL",
+		"route": "/app/ccl-dashboard",
+	}
+]
 
 # Apps
 # ------------------
@@ -53,6 +69,7 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Master 2017-24": "public/js/master_2017_24.js", "Quotation": "public/js/quotation_competitor_rates.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -95,8 +112,32 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "ccl_custom.install.before_install"
-# after_install = "ccl_custom.install.after_install"
+after_install = [
+	"ccl_custom.setup.sales_price_access.setup_sales_price_access",
+	"ccl_custom.setup.sales_invoice.setup_sales_invoice_territory",
+]
+after_migrate = [
+	"ccl_custom.setup.sales_price_access.setup_sales_price_access",
+	"ccl_custom.setup.sales_invoice.setup_sales_invoice_territory",
+	"ccl_custom.setup.quotation_competitor_rates.setup_quotation_competitor_rates",
+	"ccl_custom.setup.ccl_dashboard.setup_ccl_dashboard",
+	"ccl_custom.setup.core_customizations.sync_core_customizations",
+]
+
+doc_events = {
+	"User": {
+		"before_save": "ccl_custom.setup.sales_price_access.sync_sales_price_role",
+	}
+}
+
+override_whitelisted_methods = {
+	"frappe.desk.doctype.number_card.number_card.get_result": "ccl_custom.setup.sales_price_access.get_number_card_result",
+	"frappe.desk.doctype.number_card.number_card.get_percentage_difference": "ccl_custom.setup.sales_price_access.get_number_card_percentage_difference",
+}
+
+from ccl_custom.setup.core_overrides import install_erpnext_overrides
+
+install_erpnext_overrides()
 
 # Uninstallation
 # ------------
