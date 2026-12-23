@@ -1,0 +1,19 @@
+{
+ "doctype": "Page",
+ "name": "employee-checkin-monthly-matrix",
+ "title": "Employee Checkin Monthly Matrix",
+ "module": "CCL Customizations",
+ "standard": "Yes",
+ "roles": [
+  {
+   "role": "HR User"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "page_name": "employee-checkin-monthly-matrix"
+}

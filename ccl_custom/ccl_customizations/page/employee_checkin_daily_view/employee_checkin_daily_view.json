@@ -1,0 +1,12 @@
+{
+ "doctype": "Page",
+ "name": "employee-checkin-daily-view",
+ "title": "Employee Checkin Daily View",
+ "module": "CCL Customizations",
+ "standard": "Yes",
+ "roles": [
+  {"role": "HR User"},
+  {"role": "HR Manager"},
+  {"role": "System Manager"}
+ ]
+}

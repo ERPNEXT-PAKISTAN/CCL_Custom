@@ -69,7 +69,12 @@ add_to_apps_screen = [
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-doctype_js = {"Master 2017-24": "public/js/master_2017_24.js", "Quotation": "public/js/quotation_competitor_rates.js"}
+doctype_js = {
+	"Employee": "public/js/employee.js",
+	"Master 2017-24": "public/js/master_2017_24.js",
+	"Quotation": "public/js/quotation_competitor_rates.js",
+	"Shift Type": "public/js/shift_type.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -122,12 +127,17 @@ after_migrate = [
 	"ccl_custom.setup.quotation_competitor_rates.setup_quotation_competitor_rates",
 	"ccl_custom.setup.ccl_dashboard.setup_ccl_dashboard",
 	"ccl_custom.setup.core_customizations.sync_core_customizations",
+	"ccl_custom.setup.employee_checkin_index.setup_employee_checkin_time_index",
+	"ccl_custom.setup.employee_checkin_monthly_matrix.ensure_employee_checkin_monthly_matrix_workspace",
 ]
 
 doc_events = {
 	"User": {
 		"before_save": "ccl_custom.setup.sales_price_access.sync_sales_price_role",
-	}
+	},
+	"Employee Checkin": {
+		"after_insert": "ccl_custom.attendance_device.sync_attendance_device",
+	},
 }
 
 override_whitelisted_methods = {

@@ -24,8 +24,8 @@ def _sync_dashboard_charts():
 	updates = {
 		"Profit and Loss": {"show_values_over_chart": 1},
 		"Sales Order Analysis": {
-			"filters_json": '{"status":["To Bill","To Deliver"],"group_by_so":0,"from_date":"2026-11-15"}',
-			"type": "Line",
+			"filters_json": '{"status":["To Bill","To Deliver"],"group_by_so":0,"from_date":"2026-11-21"}',
+			"type": "Bar",
 			"show_values_over_chart": 1,
 		},
 		"Department Wise Employee Count": {"type": "Heatmap", "show_values_over_chart": 0},

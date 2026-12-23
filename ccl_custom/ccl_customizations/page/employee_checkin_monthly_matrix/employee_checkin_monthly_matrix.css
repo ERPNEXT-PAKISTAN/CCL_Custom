@@ -1,0 +1,152 @@
+.employee-checkin-monthly-matrix {
+	--ecm-line: #e2e8ee;
+	--ecm-muted: #718096;
+}
+
+.employee-checkin-monthly-matrix .ecm-filter-panel {
+	margin: 12px 0;
+	padding: 14px;
+	background: #fff;
+	border: 1px solid var(--ecm-line);
+	border-radius: 12px;
+}
+
+.employee-checkin-monthly-matrix .ecm-filter-grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(140px, 1fr));
+	gap: 10px 12px;
+	align-items: end;
+}
+
+.employee-checkin-monthly-matrix .ecm-month-field label,
+.employee-checkin-monthly-matrix .control-label {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--ecm-muted);
+	font-size: 11px;
+}
+
+.employee-checkin-monthly-matrix .ecm-filter-grid .form-group {
+	margin-bottom: 0;
+}
+
+.employee-checkin-monthly-matrix .ecm-actions {
+	margin-top: 9px;
+	font-size: 12px;
+}
+
+.employee-checkin-monthly-matrix .ecm-table-wrap {
+	max-width: 100%;
+	overflow: auto;
+	border: 1px solid var(--ecm-line);
+	border-radius: 10px;
+	background: #fff;
+}
+
+.employee-checkin-monthly-matrix .ecm-table {
+	width: max-content;
+	min-width: 100%;
+	margin: 0;
+	font-size: 11px;
+}
+
+.employee-checkin-monthly-matrix .ecm-table th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	min-width: 78px;
+	padding: 7px 6px;
+	background: #f3f6f9;
+	color: #52677a;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.employee-checkin-monthly-matrix .ecm-table .ecm-employee-head,
+.employee-checkin-monthly-matrix .ecm-table .ecm-employee-cell {
+	left: 0;
+	min-width: 190px;
+	max-width: 250px;
+	z-index: 3;
+	text-align: left;
+}
+
+.employee-checkin-monthly-matrix .ecm-table .ecm-employee-cell {
+	background: #fff;
+}
+
+.employee-checkin-monthly-matrix .ecm-table .ecm-device-head,
+.employee-checkin-monthly-matrix .ecm-table .ecm-device-cell {
+	position: sticky;
+	left: 190px;
+	width: 150px;
+	min-width: 150px;
+	max-width: 150px;
+	text-align: left;
+}
+
+.employee-checkin-monthly-matrix .ecm-table .ecm-device-head {
+	z-index: 4;
+}
+
+.employee-checkin-monthly-matrix .ecm-table .ecm-device-cell {
+	z-index: 1;
+	background: #fff;
+	font-size: 10px;
+	overflow-wrap: anywhere;
+}
+
+.employee-checkin-monthly-matrix .ecm-department-row th {
+	position: static;
+	padding: 8px 10px;
+	background: #eaf1f6 !important;
+	color: #29465e;
+	text-align: left;
+	font-weight: 700;
+}
+
+.employee-checkin-monthly-matrix .ecm-department-row span {
+	margin-left: 6px;
+	color: var(--ecm-muted);
+	font-size: 10px;
+	font-weight: 500;
+}
+
+.employee-checkin-monthly-matrix .ecm-table tbody tr {
+	border-bottom: 2px solid #d8e2eb;
+}
+
+.employee-checkin-monthly-matrix .ecm-day-cell {
+	min-width: 78px;
+	padding: 4px 5px;
+	vertical-align: top;
+}
+
+.employee-checkin-monthly-matrix .ecm-invalid-day {
+	background: #f8fafc !important;
+	color: #b5c0ca !important;
+}
+
+.employee-checkin-monthly-matrix .ecm-punches {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	white-space: nowrap;
+	font-size: 10px;
+}
+
+.employee-checkin-monthly-matrix .ecm-in a {
+	color: #13764a;
+	font-weight: 700;
+}
+
+.employee-checkin-monthly-matrix .ecm-out a {
+	color: #2457a6;
+	font-weight: 700;
+}
+
+@media (max-width: 900px) {
+	.employee-checkin-monthly-matrix .ecm-filter-grid {
+		grid-template-columns: repeat(2, minmax(135px, 1fr));
+	}
+}

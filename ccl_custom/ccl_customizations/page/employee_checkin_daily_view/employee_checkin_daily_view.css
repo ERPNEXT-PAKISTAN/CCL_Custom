@@ -1,0 +1,207 @@
+.employee-checkin-daily-view {
+	--ec-ink: #183247;
+	--ec-muted: #708090;
+	--ec-line: #e5ebf0;
+	--ec-soft: #f6f9fb;
+	--ec-green: #e5f5ed;
+	--ec-blue: #e9f1ff;
+	color: var(--ec-ink);
+}
+
+.employee-checkin-daily-view .ec-panel {
+	background: #fff;
+	border: 1px solid var(--ec-line);
+	border-radius: 12px;
+	box-shadow: 0 3px 12px rgba(24, 50, 71, 0.04);
+}
+
+.employee-checkin-daily-view .ec-filter-panel {
+	padding: 14px;
+	margin: 12px 0;
+}
+
+.employee-checkin-daily-view .ec-calendar {
+	margin-bottom: 14px;
+}
+
+.employee-checkin-daily-view .ec-calendar-heading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.employee-checkin-daily-view .ec-calendar-month {
+	min-width: 145px;
+	text-align: center;
+	color: #365066;
+}
+
+.employee-checkin-daily-view .ec-day-grid {
+	display: grid;
+	grid-template-columns: repeat(31, minmax(24px, 1fr));
+	width: 100%;
+	min-width: 0;
+	gap: 4px;
+	overflow-x: auto;
+	padding-bottom: 3px;
+}
+
+.employee-checkin-daily-view .ec-day-button {
+	width: 100%;
+	min-height: 30px;
+	border: 1px solid transparent;
+	border-radius: 7px;
+	background: #f6f9fb;
+	color: #365066;
+	font-size: 12px;
+}
+
+.employee-checkin-daily-view .ec-day-spacer {
+	min-height: 30px;
+}
+
+.employee-checkin-daily-view .ec-day-button:hover {
+	border-color: #b9d0f2;
+	background: #eaf2ff;
+}
+
+.employee-checkin-daily-view .ec-day-button.active {
+	background: #2457a6;
+	color: #fff;
+	font-weight: 700;
+}
+
+.employee-checkin-daily-view .ec-filter-grid {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(130px, 1fr));
+	gap: 8px 12px;
+	align-items: end;
+}
+
+.employee-checkin-daily-view .ec-filter-grid .form-group {
+	margin-bottom: 0;
+}
+
+.employee-checkin-daily-view .ec-filter-grid .control-label {
+	font-size: 11px;
+	color: var(--ec-muted);
+	margin-bottom: 4px;
+}
+
+.employee-checkin-daily-view .ec-summary {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(110px, 1fr));
+	gap: 10px;
+	margin: 12px 0;
+}
+
+.employee-checkin-daily-view .ec-stat {
+	padding: 11px 13px;
+}
+
+.employee-checkin-daily-view .ec-stat-label {
+	font-size: 11px;
+	color: var(--ec-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.employee-checkin-daily-view .ec-stat-value {
+	font-size: 20px;
+	font-weight: 700;
+	margin-top: 2px;
+}
+
+.employee-checkin-daily-view .ec-table-wrap {
+	overflow: auto;
+}
+
+.employee-checkin-daily-view .ec-table {
+	margin: 0;
+	min-width: 760px;
+	font-size: 12px;
+}
+
+.employee-checkin-daily-view .ec-table th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: #f4f7fa;
+	color: #536779;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.035em;
+	border-bottom: 1px solid var(--ec-line);
+	white-space: nowrap;
+}
+
+.employee-checkin-daily-view .ec-table td,
+.employee-checkin-daily-view .ec-table th {
+	padding: 8px 10px;
+	vertical-align: middle;
+}
+
+.employee-checkin-daily-view .ec-time-in {
+	color: #13764a;
+	background: var(--ec-green);
+	font-weight: 700;
+	border-radius: 5px;
+}
+
+.employee-checkin-daily-view .ec-time-out {
+	color: #2457a6;
+	background: var(--ec-blue);
+	font-weight: 700;
+	border-radius: 5px;
+}
+
+.employee-checkin-daily-view .ec-hours {
+	color: #17633d;
+	background: #e5f5ed;
+	font-weight: 700;
+	border-radius: 5px;
+	padding: 3px 7px;
+}
+
+.employee-checkin-daily-view .ec-shift-hours {
+	color: #7040a0;
+	background: #f1eafe;
+	font-weight: 700;
+	border-radius: 5px;
+	padding: 3px 7px;
+}
+
+.employee-checkin-daily-view .ec-shift-details {
+	min-width: 250px;
+	white-space: normal;
+}
+
+.employee-checkin-daily-view .ec-missing {
+	color: #ba4a4a;
+}
+
+.employee-checkin-daily-view .ec-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 2px;
+	color: var(--ec-muted);
+	font-size: 12px;
+}
+
+@media (max-width: 900px) {
+	.employee-checkin-daily-view .ec-filter-grid {
+		grid-template-columns: repeat(2, minmax(135px, 1fr));
+	}
+	.employee-checkin-daily-view .ec-summary {
+		grid-template-columns: repeat(2, minmax(120px, 1fr));
+	}
+}
+
+
+@media (min-width: 901px) and (max-width: 1200px) {
+	.employee-checkin-daily-view .ec-summary {
+		grid-template-columns: repeat(3, minmax(110px, 1fr));
+	}
+}
