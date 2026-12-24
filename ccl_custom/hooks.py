@@ -133,7 +133,7 @@ after_migrate = [
 
 doc_events = {
 	"User": {
-		"before_save": "ccl_custom.setup.sales_price_access.sync_sales_price_role",
+		"on_update": "ccl_custom.setup.sales_price_access.sync_sales_price_role",
 	},
 	"Employee Checkin": {
 		"after_insert": "ccl_custom.attendance_device.sync_attendance_device",

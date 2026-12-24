@@ -190,14 +190,40 @@ def _setup_role_permission(doctype):
 
 
 def sync_sales_price_role(doc, method=None):
-	"""Keep the dedicated viewer role in step with the User form checkbox."""
+	"""Make the saved User checkbox the source of truth for the viewer role."""
 	if doc.doctype != "User" or doc.name in ("Administrator", "Guest"):
 		return
 
-	if doc.user_type != "System User" or not doc.enabled or not doc.get("ccl_can_view_sales_prices"):
-		_remove_role_from_doc(doc)
-	else:
-		_add_role_to_doc(doc)
+	can_view = (
+		doc.user_type == "System User"
+		and doc.enabled
+		and bool(doc.get("ccl_can_view_sales_prices"))
+	)
+	role_row = frappe.db.get_value(
+		"Has Role",
+		{
+			"parent": doc.name,
+			"parenttype": "User",
+			"parentfield": "roles",
+			"role": ROLE,
+		},
+		"name",
+	)
+
+	if can_view and not role_row:
+		frappe.get_doc(
+			{
+				"doctype": "Has Role",
+				"parent": doc.name,
+				"parenttype": "User",
+				"parentfield": "roles",
+				"role": ROLE,
+			}
+		).insert(ignore_permissions=True)
+	elif not can_view and role_row:
+		frappe.delete_doc("Has Role", role_row, ignore_permissions=True, force=True)
+
+	frappe.clear_cache(user=doc.name)
 
 
 @frappe.whitelist()
@@ -247,15 +273,6 @@ def _can_read_number_card_aggregate(card, user):
 	parenttype = card.get("parent_document_type") if meta.istable else None
 	accessible_levels = meta.get_permlevel_access("read", parenttype=parenttype, user=user)
 	return field.permlevel in accessible_levels
-
-
-def _add_role_to_doc(doc):
-	if not any(row.role == ROLE for row in doc.get("roles", [])):
-		doc.append("roles", {"role": ROLE})
-
-
-def _remove_role_from_doc(doc):
-	doc.set("roles", [row for row in doc.get("roles", []) if row.role != ROLE])
 
 
 def _sync_existing_users(seed_user_access=False):
